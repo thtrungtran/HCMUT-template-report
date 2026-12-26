@@ -1,0 +1,188 @@
+% ============================================================
+% PHỤ LỤC: DANH SÁCH API
+% ============================================================
+
+% 1. Reset bộ đếm về 1.1
+\setcounter{section}{1}
+\setcounter{subsection}{0}
+
+% 2. Ẩn các subsection phía sau khỏi Mục lục
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
+
+% 3. Khai báo môi trường dùng chung cho các bảng API
+\newlength{\apiw}
+
+\newenvironment{apitable}{
+    \begingroup
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.3}
+    \setlength{\apiw}{\dimexpr\linewidth-8\tabcolsep-5\arrayrulewidth\relax}
+
+    \begin{longtable}{
+        |>{\centering\arraybackslash}p{0.11\apiw}
+        |>{\centering\arraybackslash}p{0.13\apiw}
+        |>{\raggedright\arraybackslash}p{0.30\apiw}
+        |>{\raggedright\arraybackslash}p{0.46\apiw}|
+    }
+    \hline
+    \textbf{Use Case} &
+    \textbf{Phương thức} &
+    \textbf{Endpoint} &
+    \textbf{Mã phản hồi và ý nghĩa} \\
+    \hline
+    \endfirsthead
+
+    \hline
+    \textbf{Use Case} &
+    \textbf{Phương thức} &
+    \textbf{Endpoint} &
+    \textbf{Mã phản hồi và ý nghĩa} \\
+    \hline
+    \endhead
+
+    \hline
+    \endfoot
+}{
+    \end{longtable}
+    \endgroup
+}
+
+% ============================================================
+% CHÚ GIẢI MÃ HTTP
+% ============================================================
+
+\noindent Chú giải mã HTTP (theo chuẩn RFC 9110 \cite{rfc9110})
+
+\begin{itemize}
+    \item 200 OK: Yêu cầu được xử lý thành công.
+    \item 201 Created: Yêu cầu thành công và đã tạo tài nguyên mới.
+    \item 404 Not Found: Máy chủ không tìm thấy tài nguyên được yêu cầu hoặc không tiết lộ sự tồn tại của tài nguyên đó.
+    \item 409 Conflict: Yêu cầu xung đột với trạng thái hiện tại của tài nguyên.
+\end{itemize}
+
+
+% ============================================================
+% 1.1 API XÁC THỰC, DANH MỤC VÀ ĐƠN HÀNG
+% ============================================================
+
+\subsection{API xác thực, danh mục và đơn hàng}
+
+\begin{apitable}
+
+UC-01 & POST & \texttt{/api/\allowbreak auth/\allowbreak register} &
+201 -- Tạo tài khoản khách.\newline
+409 -- Email đã được sử dụng.\newline
+422 -- Dữ liệu đăng ký không hợp lệ. \\
+\hline
+
+UC-02 & POST & \texttt{/api/\allowbreak auth/\allowbreak login} &
+200 -- Đăng nhập thành công và trả token.\newline
+401 -- Sai email hoặc mật khẩu.\newline
+422 -- Dữ liệu đăng nhập không hợp lệ. \\
+\hline
+
+UC-03 & GET & \texttt{/api/\allowbreak categories} &
+200 -- Trả danh sách danh mục. \\
+\hline
+
+UC-03 & GET & \texttt{/api/\allowbreak products} &
+200 -- Trả danh sách sản phẩm, có thể rỗng.\newline
+422 -- Tham số tìm kiếm hoặc danh mục không hợp lệ. \\
+\hline
+
+UC-03 & GET & \texttt{/api/\allowbreak products/\allowbreak \{product\_id\}} &
+200 -- Trả chi tiết sản phẩm.\newline
+404 -- Sản phẩm không tồn tại hoặc đã ẩn.\newline
+422 -- Mã sản phẩm sai kiểu. \\
+\hline
+
+UC-05 & POST & \texttt{/api/\allowbreak orders} &
+201 -- Tạo đơn, trả mã đơn, tổng tiền và trạng thái.\newline
+401 -- Thiếu hoặc sai token.\newline
+409 -- Sản phẩm không còn bán hoặc không đủ tồn.\newline
+422 -- Thông tin nhận hàng, giỏ hoặc số lượng không hợp lệ. \\
+\hline
+
+UC-06 & GET & \texttt{/api/\allowbreak orders/\allowbreak \{order\_code\}} &
+200 -- Trả mã đơn, trạng thái và thời điểm tạo.\newline
+404 -- Không tìm thấy mã đơn. \\
+\hline
+
+\end{apitable}
+
+
+% ============================================================
+% 1.2 API TƯ VẤN THEO THIẾT KẾ
+% ============================================================
+
+\subsection{API tư vấn theo thiết kế}
+
+\begin{apitable}
+
+UC-09 & GET & \texttt{/api/\allowbreak advisor/\allowbreak questions} &
+200 -- Trả các bước khảo sát, lựa chọn và nhãn. \\
+\hline
+
+UC-09, UC-11 & POST & \texttt{/api/\allowbreak advisor/\allowbreak recommend} &
+200 -- Trả kết quả gợi ý, có thể rỗng kèm thông báo.\newline
+422 -- Tiêu chí không hợp lệ hoặc cả ba tiêu chí đều rỗng theo đặc tả. \\
+\hline
+
+UC-10, UC-13 & POST & \texttt{/api/\allowbreak advisor/\allowbreak chat} &
+200 -- Trả kết quả tư vấn. Khi bật Gemini, lỗi dịch vụ hoặc quá thời gian chờ chuyển sang luật nhận diện từ khóa nội bộ.\newline
+422 -- Câu hỏi rỗng hoặc vượt 300 ký tự. \\
+\hline
+
+\end{apitable}
+
+\noindent UC-04 quản lý giỏ trong React và localStorage. UC-12 dùng thao tác thêm vào giỏ của UC-04. Các API tư vấn trên là hợp đồng thiết kế. UC-13 dùng Gemini theo cấu hình tùy chọn.
+
+
+% ============================================================
+% 1.3 API QUẢN TRỊ
+% ============================================================
+
+\subsection{API quản trị}
+
+\noindent Các endpoint quản trị dùng chung HTTP 401 khi thiếu token hoặc token không hợp lệ, và HTTP 403 khi tài khoản đã xác thực thiếu quyền quản trị.
+
+\begin{apitable}
+
+UC-07 & GET & \texttt{/api/\allowbreak admin/\allowbreak products} &
+200 -- Trả danh sách sản phẩm, gồm cả sản phẩm đã ẩn. \\
+\hline
+
+UC-07 & POST & \texttt{/api/\allowbreak admin/\allowbreak products} &
+201 -- Tạo sản phẩm.\newline
+422 -- Dữ liệu sản phẩm hoặc danh mục không hợp lệ. \\
+\hline
+
+UC-07 & PUT & \texttt{/api/\allowbreak admin/\allowbreak products/\allowbreak \{product\_id\}} &
+200 -- Cập nhật sản phẩm.\newline
+404 -- Không tìm thấy sản phẩm.\newline
+422 -- Dữ liệu hoặc tham số không hợp lệ. \\
+\hline
+
+UC-07 & DELETE & \texttt{/api/\allowbreak admin/\allowbreak products/\allowbreak \{product\_id\}} &
+204 -- Đã ẩn sản phẩm, phản hồi không có nội dung.\newline
+404 -- Không tìm thấy sản phẩm.\newline
+422 -- Mã sản phẩm sai kiểu. \\
+\hline
+
+UC-08 & GET & \texttt{/api/\allowbreak admin/\allowbreak orders} &
+200 -- Trả danh sách đơn hàng. \\
+\hline
+
+UC-08 & PATCH & \texttt{/api/\allowbreak admin/\allowbreak orders/\allowbreak \{order\_code\}/\allowbreak status} &
+200 -- Trả mã đơn và trạng thái sau khi xử lý.\newline
+404 -- Không tìm thấy mã đơn.\newline
+409 -- Bước chuyển trạng thái không được phép.\newline
+422 -- Giá trị trạng thái không hợp lệ. \\
+\hline
+
+UC-08 -- Thống kê & GET & \texttt{/api/\allowbreak admin/\allowbreak orders/\allowbreak stats} &
+200 dự kiến -- Trả tổng số đơn, doanh thu từ đơn hoàn thành và tối đa năm sản phẩm bán chạy. Cần xác nhận endpoint trên nhánh bàn giao trước khi ghi kết quả kiểm thử. \\
+\hline
+
+\end{apitable}

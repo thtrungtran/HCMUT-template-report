@@ -1,0 +1,116 @@
+\input{preamble}
+
+\begin{document}
+\input{intro/titlepage}
+\input{intro/task}
+\newpage
+
+\input{intro/loi_cam_on}
+
+\newpage
+\thispagestyle{empty}
+\setstretch{1.3}
+\renewcommand{\contentsname}{\centering {MỤC LỤC}}
+\tableofcontents
+
+% ===== Danh mục từ viết tắt
+\newpage
+\section*{DANH MỤC TỪ VIẾT TẮT}
+
+\input{intro/danh_muc_tu_viet_tat}
+
+
+% Optional: tự tạo danh mục hình ảnh và danh mục bảng
+\newpage
+\renewcommand{\listfigurename}{\centering DANH SÁCH HÌNH MINH HỌA}
+\listoffigures % Tự động tạo danh mục hình ảnh
+\newpage
+\renewcommand{\listtablename}{\centering DANH SÁCH BẢNG SỐ LIỆU}
+\listoftables % Tự động tạo danh mục bảng như này
+
+% =============================================================================
+% NỘI DUNG CHÍNH CỦA BÁO CÁO
+% =============================================================================
+
+\newpage
+% =============================================================================
+% CHƯƠNG 1: GIỚI THIỆU CHUNG
+% =============================================================================
+\section{GIỚI THIỆU CHUNG}
+\label{sec:gioi_thieu_chung}
+% Nội dung chương 1 tại đây
+\input{chapters/chapter_1_gioi-thieu-chung}
+
+\newpage
+% =============================================================================
+% CHƯƠNG 2: PHÂN TÍCH YÊU CẦU
+% =============================================================================
+\section{CỞ SỞ LÍ THUYẾT}
+\label{sec:co_so_li_thuyet}
+% Nội dung chương 2 tại đây
+
+
+\newpage
+% =============================================================================
+% CHƯƠNG 3: THIẾT KẾ HỆ THỐNG
+% =============================================================================
+\section{THIẾT KẾ HỆ THỐNG}
+\label{sec:thiet_ke_he_thong}
+% Nội dung chương 3 tại đây
+
+\newpage
+% =============================================================================
+% CHƯƠNG 4: Hiện thực và tích hợp
+% =============================================================================
+\section{THIẾT KẾ VÀ THỰC HIỆN PHẦN MỀM (NẾU CÓ)}
+\label{sec:thiet_ke_thuc_hien_phan_mem}
+% Nội dung chương 4 tại đây
+\input{chapters/chapter_4_thiet-ke-hien-thuc-phan-mem}
+
+\newpage
+% =============================================================================
+% CHƯƠNG 5: Kiểm thử và kết quả
+% =============================================================================
+\section{KẾT QUẢ THỰC HIỆN}
+\label{sec:ket_qua_thuc_hien}
+% Nội dung chương 5 tại đây
+
+\newpage
+% =============================================================================
+% CHƯƠNG 6: KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN\textbf{}
+% =============================================================================
+\section{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+\label{sec:ket_luan_va_huong_phat_trien}
+% Nội dung chương 6 tại đây
+\input{chapters/chapter_6_ket-luan-va-huong-phat-trien}
+
+\newpage
+% =============================================================================
+% TÀI LIỆU THAM KHẢO
+% =============================================================================
+\nocite{*}
+\phantomsection
+\printbibliography[title={\centering TÀI LIỆU THAM KHẢO}, heading=bibintoc]
+% Chỉnh các tài liệu tham khảo ở file references.bib
+
+
+\newpage
+% =============================================================================
+% PHỤ LỤC
+% =============================================================================
+\phantomsection
+\section*{PHỤ LỤC 1 ĐẶC TẢ API VÀ MÃ PHẢN HỒI HTTP}
+
+\addcontentsline{toc}{section}{PHỤ LỤC 1 ĐẶC TẢ API VÀ MÃ PHẢN HỒI HTTP}
+% Điền nôi dung phụ lục ở đây
+\input{outro/phu_luc_api}
+
+
+\newpage
+\phantomsection
+\section*{PHỤ LỤC 2 KỊCH BẢN KIỂM THỬ}
+\addcontentsline{toc}{section}{PHỤ LỤC 2 KỊCH BẢN KIỂM THỬ}
+\input{outro/phu_luc_kiem_thu}
+
+
+\end{document}

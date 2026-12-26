@@ -1,0 +1,54 @@
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\linewidth]{chapter_4/erd.png}
+    \caption{Sơ đồ thực thể liên kết}
+    \label{fig:erd}
+\end{figure}
+
+
+% Dùng lstlisting để làm chèn code vào bài báo cáo, ví dụ như
+\begin{lstlisting}[style=prettyc, caption={Code C++: Tính tổng hai số}]
+#include <iostream>
+
+using namespace std;
+
+int main() {
+    cout << "Xin chao, Dai hoc Bach Khoa!" << endl;
+    
+    int a = 5, b = 10;
+    int sum = a + b;
+    
+    cout << "Tong cua " << a << " va " << b << " la: " << sum << endl;
+    
+    return 0;
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=prettypython, caption={Code Python: Hàm tính giai thừa}]
+def calculate_factorial(n):
+    """Ham tinh giai thua cua mot so nguyen duong"""
+    if n == 0 or n == 1:
+        return 1
+    else:
+        return n * calculate_factorial(n - 1)
+
+# Tinh va in ket qua ra man hinh
+number = 5
+print(f"Giai thua cua {number} la: {calculate_factorial(number)}")
+\end{lstlisting}
+
+\begin{lstlisting}[style=prettymatlab, caption={Code MATLAB: Vẽ đồ thị tín hiệu Sine}]
+% Khoi tao truc thoi gian tu 0 den 2*pi, buoc nhay 0.01
+t = 0:0.01:2*pi;
+
+% Tao tin hieu hinh sin
+y = sin(t);
+
+% Ve do thi
+figure;
+plot(t, y, 'b-', 'LineWidth', 2);
+title('Do thi ham Sine');
+xlabel('Thoi gian t (s)');
+ylabel('Bien do');
+grid on;
+\end{lstlisting}
