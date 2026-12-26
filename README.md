@@ -52,12 +52,12 @@ Mẫu đang dùng **IEEE** qua tùy chọn `style=ieee` của gói `biblatex` tr
 
 ## Thêm ảnh
 
-Đặt ảnh trong `figures/`. Do `preamble.tex` đã khai báo `\graphicspath{{figures/}}`, có thể gọi trực tiếp tên tệp, chẳng hạn `HCMUT.png` nếu ảnh nằm ngay trong thư mục này. Nếu dùng thư mục con, gọi đường dẫn tương đối từ `figures/`, chẳng hạn `chapter_4/erd.png`.
+Đặt ảnh trong `figures/`. Do `preamble.tex` đã khai báo `\graphicspath{{figures/}}`, có thể gọi trực tiếp tên tệp, chẳng hạn `HCMUT.png` nếu ảnh nằm ngay trong thư mục này. Nếu dùng thư mục con, gọi đường dẫn tương đối từ `figures/`, chẳng hạn `chapter_3/erd.png`.
 
 ```latex
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\linewidth]{chapter_4/erd.png}
+    \includegraphics[width=0.8\linewidth]{chapter_3/erd.png}
     \caption{Sơ đồ thực thể liên kết}
     \label{fig:erd}
 \end{figure}

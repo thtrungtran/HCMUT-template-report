@@ -1,0 +1,6 @@
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\linewidth]{chapter_3/erd.png}
+    \caption{Sơ đồ thực thể liên kết}
+    \label{fig:erd}
+\end{figure}

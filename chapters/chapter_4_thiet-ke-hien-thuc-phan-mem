@@ -1,11 +1,3 @@
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.8\linewidth]{chapter_4/erd.png}
-    \caption{Sơ đồ thực thể liên kết}
-    \label{fig:erd}
-\end{figure}
-
-
 % Dùng lstlisting để làm chèn code vào bài báo cáo, ví dụ như
 \begin{lstlisting}[style=prettyc, caption={Code C++: Tính tổng hai số}]
 #include <iostream>
